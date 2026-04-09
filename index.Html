@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>قطط - عالم القطط الأنيق</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Tahoma', 'Cairo', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #fdf8f0 0%, #f9f3e7 100%);
+            color: #2d2a24;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1e7db;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c2a575;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a58354;
+        }
+
+        /* header / navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 1rem 2rem;
+            background: rgba(255, 248, 240, 0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(194, 165, 117, 0.2);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #b97f44;
+            letter-spacing: -0.5px;
+        }
+        .logo span {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #3a3229;
+            transition: 0.2s;
+            font-size: 1.05rem;
+            padding: 0.4rem 0;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-links a:hover {
+            color: #b97f44;
+            border-bottom-color: #e7c69e;
+        }
+
+        /* hero section */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23f3e2cf" opacity="0.2"><path d="M12 4C9.8 4 8 5.8 8 8c0 2.2 1.8 4 4 4s4-1.8 4-4c0-2.2-1.8-4-4-4zm0 6c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM7 18c0-2.8 2.2-5 5-5s5 2.2 5 5v1H7v-1z"/></svg>') repeat;
+            background-size: 32px;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #c28a56, #9b6a3c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 680px;
+            color: #5a4a37;
+            margin-bottom: 2rem;
+        }
+        .btn {
+            background: #e7c69e;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            color: #3e2c1c;
+            cursor: pointer;
+            transition: 0.25s;
+            font-size: 1rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover {
+            background: #dbb47a;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+        }
+
+        /* sections */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 60px;
+            height: 3px;
+            background: #e2bc87;
+            border-radius: 4px;
+        }
+
+        .cats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        .cat-card {
+            background: white;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #f3e9de;
+        }
+        .cat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px rgba(0,0,0,0.1);
+        }
+        .cat-img {
+            height: 210px;
+            background: #e7d9cc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            background: linear-gradient(145deg, #f6ede3, #eee2d4);
+        }
+        .cat-info {
+            padding: 1.5rem;
+        }
+        .cat-info h3 {
+            font-size: 1.7rem;
+            margin-bottom: 0.5rem;
+            color: #b17d4b;
+        }
+        .cat-info p {
+            color: #4e3f30;
+        }
+
+        .care-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        .care-item {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.5rem;
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+            border: 1px solid #f2e5d8;
+        }
+        .care-icon {
+            font-size: 2.7rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .fun-facts {
+            background: #f6ede2;
+            border-radius: 2rem;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        .fun-facts ul {
+            padding-right: 1.8rem;
+        }
+        .fun-facts li {
+            margin: 0.8rem 0;
+            font-size: 1.05rem;
+        }
+
+        footer {
+            background: #2f2820;
+            color: #e9ddcf;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+            border-radius: 2rem 2rem 0 0;
+        }
+        .signature {
+            font-family: monospace;
+            letter-spacing: 1px;
+            background: #443a2f;
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 700px) {
+            .navbar {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="navbar">
+        <div class="logo">
+            <span>🐾</span> 
+            <span>قطاوي</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#">الرئيسية</a></li>
+            <li><a href="#breeds">السلالات</a></li>
+            <li><a href="#care">العناية</a></li>
+            <li><a href="#facts">حقائق</a></li>
+        </ul>
+    </div>
+</header>
+
+<main>
+    <!-- Hero -->
+    <div class="hero">
+        <h1>عالم القطط 🐱</h1>
+        <p>لطفاء، أذكياء، وأسرى قلوبنا. اكتشف كل ما يخص القطط: السلالات، السلوك، والعناية المثالية.</p>
+        <a href="#breeds" class="btn">استكشف السلالات</a>
+    </div>
+
+    <!-- سلالات القطط -->
+    <div class="container" id="breeds">
+        <h2 class="section-title">✨ سلالات قطط مميزة</h2>
+        <div class="cats-grid">
+            <div class="cat-card">
+                <div class="cat-img">🐈‍⬛</div>
+                <div class="cat-info">
+                    <h3>السيامي</h3>
+                    <p>قطط ذكية وعاطفية، عيونها زرقاء ساحرة، معروفة بصوتها المميز وحبها للتواصل.</p>
+                </div>
+            </div>
+            <div class="cat-card">
+                <div class="cat-img">🐈</div>
+                <div class="cat-info">
+                    <h3>الفارسي</h3>
+                    <p>فراء كثيف ووجه مسطح، هادئ ومثالي للشقق، يحتاج عناية يومية بفروه الأنيق.</p>
+                </div>
+            </div>
+            <div class="cat-card">
+                <div class="cat-img">🐱</div>
+                <div class="cat-info">
+                    <h3>الماين كون</h3>
+                    <p>عملاق لطيف، حجمه كبير وقلبه أكبر، يحب اللعب والمياه وولاؤه للعائلة.</p>
+                </div>
+            </div>
+            <div class="cat-card">
+                <div class="cat-img">🐾</div>
+                <div class="cat-info">
+                    <h3>البريطاني قصير الشعر</h3>
+                    <p>وجه دائري وعيون نحاسية، قطط مستقلة هادئة ومخلصة.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نصائح العناية -->
+    <div class="container" id="care">
+        <h2 class="section-title">🧴 العناية بالقطط</h2>
+        <div class="care-list">
+            <div class="care-item">
+                <div class="care-icon">🍲</div>
+                <h3>التغذية</h3>
+                <p>طعام غني بالبروتين، طازج وماء نظيف يومياً. تجنب الأطعمة السامة كالبصل والشوكولاتة.</p>
+            </div>
+            <div class="care-item">
+                <div class="care-icon">🏥</div>
+                <h3>الصحة</h3>
+                <p>تطعيمات دورية، متابعة بيطرية، تعقيم يحسن الصحة والسلوك.</p>
+            </div>
+            <div class="care-item">
+                <div class="care-icon">🎾</div>
+                <h3>اللعب والتحفيز</h3>
+                <p>ألعاب تفاعلية وأشجار تسلق لتنشيط غريزة الصيد وتجنب الملل.</p>
+            </div>
+            <div class="care-item">
+                <div class="care-icon">🛁</div>
+                <h3>النظافة</h3>
+                <p>تنظيف الأسنان، تقليم الأظافر، تمشيط الفرو بانتظام.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- حقائق ممتعة -->
+    <div class="container" id="facts">
+        <h2 class="section-title">📚 حقائق مذهلة عن القطط</h2>
+        <div class="fun-facts">
+            <ul>
+                <li>🐾 القطط تقضي ما بين 12 إلى 16 ساعة في النوم يومياً — تحب القيلولة!</li>
+                <li>🎵 القطط تصدر حوالي 100 صوت مختلف بينما الكلاب تصدر 10 فقط.</li>
+                <li>👁️ تمتلك القطط غشاءً ثالثاً للعين يحميها ويحافظ على رطوبتها.</li>
+                <li>💨 يمكن للقطط أن تجري بسرعة 48 كم/ساعة تقريباً في المسافات القصيرة.</li>
+                <li>❤️ الخرخرة ليست فقط علامة على الرضا، بل قد تساعد في التئام العظام وتخفيف التوتر.</li>
+                <li>🐱 الأنف المخطط للقطط فريد مثل بصمة الإنسان.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- رسالة عامة عن القطط -->
+    <div class="container">
+        <div style="background: white; border-radius: 2rem; padding: 2rem; text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,0.03);">
+            <span style="font-size: 3rem;">🐱💖</span>
+            <h3 style="margin: 0.5rem 0;">القطط ليست مجرد حيوانات أليفة</h3>
+            <p style="max-width: 800px; margin: 1rem auto;">إنها رفقاء يضفون على حياتنا دفئاً ومرحاً. القطط تعلمنا الاستقلالية، الحنان، واللحظات الصغيرة الجميلة. احرص على تبني قطط من ملاجئ وتوفير حياة كريمة لها.</p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>© 2026 عالم القطط - محتوى شامل عن القطط بأسلوب عصري</p>
+    <div class="signature">
+        تحت إشراف  رزان قوردل
+سيدرة حشاشنة 
+سارة بيطام 
+دارين تاربينت
+    </div>
+    <p style="margin-top: 1rem; font-size: 0.8rem;">✨ مصمم بعناية لعشاق القطط ✨</p>
+</footer>
+
+</body>
+</html>
